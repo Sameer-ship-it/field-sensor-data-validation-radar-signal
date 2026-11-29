@@ -1,0 +1,250 @@
+{
+  "metadata": {
+    "classification": "synthetic",
+    "description": "Simulated field capture; not real radar or hardware data.",
+    "sample_rate_hz": 50.0,
+    "instrument": "software signal generator"
+  },
+  "records": [
+    {
+      "timestamp": "2025-01-15 10:00:00+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.076,
+      "longitude": 72.8777,
+      "reading": 2.266721,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.020000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0761,
+      "longitude": 72.87780000000001,
+      "reading": 2.426329,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.040000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0762,
+      "longitude": 72.87790000000001,
+      "reading": 2.287957,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.060000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0763,
+      "longitude": 72.878,
+      "reading": 1.966516,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.080000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0764,
+      "longitude": 72.8781,
+      "reading": 1.741894,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.100000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0765,
+      "longitude": 72.8782,
+      "reading": 1.869437,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.120000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0766,
+      "longitude": 72.87830000000001,
+      "reading": 2.142894,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.140000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0767,
+      "longitude": 72.8784,
+      "reading": 2.376908,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.160000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.076800000000002,
+      "longitude": 72.8785,
+      "reading": 2.351409,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.180000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.076900000000002,
+      "longitude": 72.8786,
+      "reading": 2.075362,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.200000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.077,
+      "longitude": 72.87870000000001,
+      "reading": 1.761108,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.220000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0771,
+      "longitude": 72.8788,
+      "reading": 1.844294,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.240000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0772,
+      "longitude": 72.8789,
+      "reading": 2.032487,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.260000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0773,
+      "longitude": 72.879,
+      "reading": 2.407277,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.280000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0774,
+      "longitude": 72.87910000000001,
+      "reading": 2.411078,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.300000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0775,
+      "longitude": 72.8792,
+      "reading": 2.144964,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.320000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0776,
+      "longitude": 72.8793,
+      "reading": 1.898088,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.340000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0777,
+      "longitude": 72.8794,
+      "reading": 1.791399,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.360000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0778,
+      "longitude": 72.87950000000001,
+      "reading": 2.02149,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.380000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0779,
+      "longitude": 72.87960000000001,
+      "reading": 2.309155,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.400000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.078,
+      "longitude": 72.8797,
+      "reading": 2.444465,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.420000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0781,
+      "longitude": 72.8798,
+      "reading": 2.259831,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.440000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.0782,
+      "longitude": 72.8799,
+      "reading": 1.903111,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    },
+    {
+      "timestamp": "2025-01-15 10:00:00.460000+00:00",
+      "sensor_id": "SIM-RADAR-JSON-001",
+      "latitude": 19.078300000000002,
+      "longitude": 72.88000000000001,
+      "reading": 1.764704,
+      "sample_rate_hz": 50.0,
+      "gain_db": 18.0,
+      "capture_id": "SIM-JSON-CAPTURE-001"
+    }
+  ]
+}
