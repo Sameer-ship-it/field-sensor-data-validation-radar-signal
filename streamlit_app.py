@@ -104,3 +104,55 @@ with time_col:
             title="Timestamp coverage by record index", labels={"record_index": "Record index"},
         )
         st.plotly_chart(timestamp_figure, use_container_width=True)
+
+st.subheader("Signal and FFT analysis")
+sensors = [str(value) for value in frame["sensor_id"].dropna().unique()]
+if sensors:
+    selected_sensor = st.selectbox("Sensor", sensors)
+    sensor_frame = frame.loc[frame["sensor_id"] == selected_sensor].dropna(subset=["reading"]).sort_values("timestamp")
+    readings = sensor_frame["reading"].to_numpy(dtype=float)
+    time_deltas = sensor_frame["timestamp"].diff().dt.total_seconds().dropna()
+    positive_deltas = time_deltas[time_deltas > 0]
+    sample_rate = 1.0 / float(positive_deltas.median()) if not positive_deltas.empty else None
+    if len(readings) >= 2 and sample_rate and np.isfinite(readings).all():
+        max_cutoff = sample_rate / 2.0
+        with st.sidebar:
+            filter_kind = st.selectbox("Filter", ["None", "Low-pass", "High-pass"])
+            cutoff = st.slider("Cutoff frequency (Hz)", min_value=0.1, max_value=float(max(0.2, max_cutoff * 0.95)), value=float(min(5.0, max_cutoff * 0.5)))
+        try:
+            display_values = readings
+            if filter_kind != "None":
+                display_values = apply_filter(
+                    readings,
+                    sample_rate_hz=sample_rate,
+                    cutoff_hz=cutoff,
+                    kind="lowpass" if filter_kind == "Low-pass" else "highpass",
+                )
+            signal_result = analyze_signal(display_values, sample_rate)
+            anomalies = detect_anomalies(readings)
+            signal_figure = go.Figure()
+            signal_figure.add_trace(go.Scatter(y=readings, mode="lines", name="Raw readings"))
+            if filter_kind != "None":
+                signal_figure.add_trace(go.Scatter(y=display_values, mode="lines", name=f"{filter_kind} filtered"))
+            signal_figure.update_layout(title="Sensor samples", xaxis_title="Sample index", yaxis_title="Reading", hovermode="x unified")
+            st.plotly_chart(signal_figure, use_container_width=True)
+
+            frequency_figure = go.Figure(
+                data=[go.Scatter(x=signal_result.frequencies_hz, y=signal_result.amplitudes, mode="lines", name="Magnitude")]
+            )
+            frequency_figure.update_layout(title="One-sided FFT magnitude spectrum", xaxis_title="Frequency (Hz)", yaxis_title="Amplitude")
+            st.plotly_chart(frequency_figure, use_container_width=True)
+
+            metrics = st.columns(6)
+            metrics[0].metric("RMS", f"{signal_result.rms:.4g}")
+            metrics[1].metric("Peak-to-peak", f"{signal_result.peak_to_peak:.4g}")
+            metrics[2].metric("Dominant frequency", f"{signal_result.dominant_frequency_hz:.3g} Hz" if signal_result.dominant_frequency_hz is not None else "N/A")
+            metrics[3].metric("Dominant phase", f"{signal_result.dominant_phase_rad:.3g} rad" if signal_result.dominant_phase_rad is not None else "N/A")
+            metrics[4].metric("Spectral noise floor", f"{signal_result.noise_floor_amplitude:.3g}" if signal_result.noise_floor_amplitude is not None else "N/A")
+            metrics[5].metric("Peak / floor", f"{signal_result.peak_to_noise_floor_db:.2f} dB" if signal_result.peak_to_noise_floor_db is not None else "N/A")
+        except (ValueError, SensorDataError) as exc:
+            st.warning(f"Signal processing could not be completed: {exc}")
+    else:
+        st.info("Signal analysis needs at least two finite readings and a positive timestamp-derived sampling rate.")
+else:
+    st.info("No sensor IDs are available for signal analysis.")
