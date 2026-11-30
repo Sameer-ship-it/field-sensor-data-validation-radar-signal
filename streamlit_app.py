@@ -62,3 +62,19 @@ overview[0].metric("Records", f"{len(frame):,}")
 overview[1].metric("Sensors", frame["sensor_id"].nunique(dropna=True))
 overview[2].metric("Quality score", f"{quality.score:.1f}/100")
 overview[3].metric("Classification", quality.status.value)
+
+left, right = st.columns([1.3, 1])
+with left:
+    st.subheader("Dataset preview")
+    st.dataframe(frame.head(100), use_container_width=True, hide_index=True)
+with right:
+    st.subheader("Quality findings")
+    if quality.issues:
+        issue_rows = [
+            {"code": issue.code, "severity": issue.severity, "count": issue.count, "message": issue.message}
+            for issue in quality.issues
+        ]
+        st.dataframe(pd.DataFrame(issue_rows), use_container_width=True, hide_index=True)
+    else:
+        st.success("No configured quality issues were detected.")
+    st.json(quality.metrics)
