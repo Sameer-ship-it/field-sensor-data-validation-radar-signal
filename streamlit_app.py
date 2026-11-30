@@ -10,7 +10,6 @@ from pathlib import Path
 _src = Path(__file__).parent / "src"
 if _src.exists() and str(_src) not in sys.path:
     sys.path.insert(0, str(_src))
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
