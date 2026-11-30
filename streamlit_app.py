@@ -1,4 +1,4 @@
-﻿"""Streamlit dashboard entry point for interactive sensor review."""
+"""Streamlit dashboard entry point for interactive sensor review."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from field_sensor_radar.signals import analyze_signal, apply_filter
 from field_sensor_radar.validation import validate_dataset
 
 configure_logging(logging.WARNING)
-st.set_page_config(page_title="Field Sensor Radar Analysis", page_icon="ðŸ“¡", layout="wide")
+st.set_page_config(page_title="Field Sensor Radar Analysis", page_icon="📡", layout="wide")
 st.title("Field Sensor Data Validation & Radar Signal Analysis")
 st.caption("Software analysis of supplied records. The bundled examples are synthetic and do not represent hardware measurements.")
 
@@ -156,3 +156,26 @@ if sensors:
         st.info("Signal analysis needs at least two finite readings and a positive timestamp-derived sampling rate.")
 else:
     st.info("No sensor IDs are available for signal analysis.")
+
+st.subheader("Explainable anomaly findings")
+if anomalies:
+    st.dataframe(
+        pd.DataFrame(
+            [{"sample_index": item.index, "reading": item.value, "detectors": ", ".join(item.methods), "explanation": item.explanation} for item in anomalies]
+        ),
+        use_container_width=True,
+        hide_index=True,
+    )
+else:
+    st.write("No samples exceeded the configured Z-score or moving-window thresholds.")
+
+if quality.metrics.get("irregular_sampling_rows", 0):
+    st.warning("Irregular sampling was detected. FFT and digital filter results use a median timestamp-derived rate and should be treated as diagnostic until the samples are resampled onto a uniform time grid.")
+
+report = build_technical_report(dataset, quality, signal_analysis=signal_result, anomalies=anomalies)
+st.subheader("Download reports")
+download_json, download_csv = st.columns(2)
+with download_json:
+    st.download_button("Download technical summary (JSON)", json_bytes(report), file_name="technical_summary.json", mime="application/json")
+with download_csv:
+    st.download_button("Download validation findings (CSV)", issues_csv_bytes(quality), file_name="validation_issues.csv", mime="text/csv")
