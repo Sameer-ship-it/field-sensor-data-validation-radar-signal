@@ -78,3 +78,29 @@ with right:
     else:
         st.success("No configured quality issues were detected.")
     st.json(quality.metrics)
+
+st.subheader("GPS and timestamp review")
+valid_gps = frame.loc[
+    frame["latitude"].between(-90, 90) & frame["longitude"].between(-180, 180),
+    ["latitude", "longitude", "sensor_id", "timestamp"],
+].dropna(subset=["latitude", "longitude"])
+gps_col, time_col = st.columns([1, 1])
+with gps_col:
+    if valid_gps.empty:
+        st.info("No valid GPS coordinates are available to plot.")
+    else:
+        gps_figure = px.scatter_geo(
+            valid_gps, lat="latitude", lon="longitude", color="sensor_id",
+            hover_data=["timestamp"], title="Valid recorded GPS coordinates",
+        )
+        st.plotly_chart(gps_figure, use_container_width=True)
+with time_col:
+    timed = frame.dropna(subset=["timestamp"]).sort_values("timestamp")
+    if timed.empty:
+        st.info("No parseable timestamps are available to plot.")
+    else:
+        timestamp_figure = px.scatter(
+            timed.reset_index(names="record_index"), x="timestamp", y="record_index", color="sensor_id",
+            title="Timestamp coverage by record index", labels={"record_index": "Record index"},
+        )
+        st.plotly_chart(timestamp_figure, use_container_width=True)
