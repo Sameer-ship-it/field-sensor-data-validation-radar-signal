@@ -43,3 +43,22 @@ source = uploaded
 if source is None:
     filename = "synthetic_field_log.csv" if sample_choice == "Synthetic field log" else "synthetic_quality_issues.csv"
     source = Path(__file__).parent / "data" / filename
+
+try:
+    dataset = load_dataset(source)
+    quality = validate_dataset(dataset)
+except (SensorDataError, OSError, ValueError) as exc:
+    st.error(f"Dataset could not be loaded: {exc}")
+    st.stop()
+
+frame = dataset.frame
+signal_result = None
+anomalies = ()
+selected_sensor = None
+sample_rate = None
+
+overview = st.columns(4)
+overview[0].metric("Records", f"{len(frame):,}")
+overview[1].metric("Sensors", frame["sensor_id"].nunique(dropna=True))
+overview[2].metric("Quality score", f"{quality.score:.1f}/100")
+overview[3].metric("Classification", quality.status.value)
