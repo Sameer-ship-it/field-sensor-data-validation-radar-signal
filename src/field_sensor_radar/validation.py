@@ -12,6 +12,8 @@ from field_sensor_radar.models import QualityReport, QualityStatus, SensorDatase
 
 LOGGER = logging.getLogger(__name__)
 
+__all__ = ["validate_dataset"]
+
 
 def _issue(code: str, severity: str, message: str, indices: Iterable[int]) -> ValidationIssue | None:
     rows = tuple(sorted(set(int(index) for index in indices)))
