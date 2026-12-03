@@ -7,6 +7,8 @@ import pandas as pd
 
 from field_sensor_radar.models import AnomalyFinding
 
+__all__ = ["detect_anomalies"]
+
 
 def detect_anomalies(
     values: pd.Series | np.ndarray | list[float],
@@ -22,6 +24,8 @@ def detect_anomalies(
         raise ValueError("Anomaly thresholds must be positive.")
     if window_size < 3:
         raise ValueError("window_size must be at least 3.")
+    if len(values) < 3:
+        return ()
     numeric = pd.to_numeric(pd.Series(values), errors="coerce").to_numpy(dtype=float)
     finite = np.isfinite(numeric)
     if finite.sum() < 3:
