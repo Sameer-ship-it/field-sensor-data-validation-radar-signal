@@ -1,5 +1,6 @@
 import pandas as pd
 
+from field_sensor_radar.anomaly import detect_anomalies
 from field_sensor_radar.models import QualityStatus, SensorDataset
 from field_sensor_radar.validation import validate_dataset
 
@@ -34,3 +35,8 @@ def test_invalid_gps_and_duplicate_timestamp_are_reported():
     codes = {issue.code for issue in result.issues}
     assert result.status == QualityStatus.FAIL
     assert {"invalid_gps", "duplicate_timestamp"}.issubset(codes)
+
+
+def test_detect_anomalies_handles_empty_and_short_inputs():
+    assert detect_anomalies([]) == ()
+    assert detect_anomalies([1.0, 2.0]) == ()
