@@ -8,6 +8,8 @@ from scipy import signal
 from field_sensor_radar.exceptions import SignalProcessingError
 from field_sensor_radar.models import SignalAnalysis
 
+__all__ = ["analyze_signal", "apply_filter", "generate_sample_signal"]
+
 
 def generate_sample_signal(
     *,
