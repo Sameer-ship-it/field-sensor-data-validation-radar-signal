@@ -1,5 +1,12 @@
 """Domain exceptions for predictable input and processing failures."""
 
+__all__ = [
+    "DatasetReadError",
+    "DatasetSchemaError",
+    "SensorDataError",
+    "SignalProcessingError",
+]
+
 
 class SensorDataError(Exception):
     """Base exception for this package."""
