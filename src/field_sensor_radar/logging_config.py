@@ -2,9 +2,11 @@
 
 import logging
 
+__all__ = ["configure_logging"]
+
 
 def configure_logging(level: int = logging.INFO) -> None:
-    """Configure a concise console logger once for CLI and dashboard use."""
+    """Configure a concise ISO-8601 console logger for CLI and dashboard use."""
 
     logging.basicConfig(
         level=level,
