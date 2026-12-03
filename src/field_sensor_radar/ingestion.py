@@ -16,6 +16,8 @@ LOGGER = logging.getLogger(__name__)
 REQUIRED_COLUMNS = ("timestamp", "sensor_id", "latitude", "longitude", "reading")
 NUMERIC_COLUMNS = ("latitude", "longitude", "reading", "sample_rate_hz")
 
+__all__ = ["NUMERIC_COLUMNS", "REQUIRED_COLUMNS", "load_dataset"]
+
 
 def _normalize_columns(frame: pd.DataFrame) -> pd.DataFrame:
     normalized = [str(column).strip().lower() for column in frame.columns]
