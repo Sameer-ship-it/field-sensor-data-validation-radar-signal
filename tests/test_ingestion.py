@@ -34,3 +34,17 @@ def test_unparseable_values_are_preserved_as_validation_metadata():
     dataset = load_dataset(source)
     assert dataset.invalid_cells["timestamp"] == (0,)
     assert dataset.invalid_cells["reading"] == (0,)
+
+
+def test_unsupported_extension_is_rejected():
+    source = io.StringIO("a,b\n1,2\n")
+    source.name = "data.txt"
+    with pytest.raises(DatasetSchemaError, match="Unsupported file type"):
+        load_dataset(source)
+
+
+def test_empty_json_records_raises_schema_error():
+    source = io.StringIO('{"records": []}')
+    source.name = "empty.json"
+    with pytest.raises(DatasetSchemaError, match="no records"):
+        load_dataset(source)
