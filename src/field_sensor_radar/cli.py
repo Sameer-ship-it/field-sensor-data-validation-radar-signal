@@ -19,6 +19,8 @@ from field_sensor_radar.validation import validate_dataset
 
 LOGGER = logging.getLogger(__name__)
 
+__all__ = ["build_parser", "main"]
+
 
 def _positive_float(value: str) -> float:
     try:
