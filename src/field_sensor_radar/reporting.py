@@ -14,6 +14,13 @@ from field_sensor_radar.models import AnomalyFinding, QualityReport, SignalAnaly
 
 LOGGER = logging.getLogger(__name__)
 
+__all__ = [
+    "build_technical_report",
+    "issues_csv_bytes",
+    "json_bytes",
+    "write_reports",
+]
+
 
 def build_technical_report(
     dataset: SensorDataset,
