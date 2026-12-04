@@ -41,3 +41,10 @@ def test_anomaly_result_explains_extreme_sample():
         window_threshold=2.0,
     )
     assert any(item.index == 5 and item.explanation for item in findings)
+
+
+def test_analyze_signal_rejects_short_input_and_invalid_filter_kind():
+    with pytest.raises(SignalProcessingError, match="At least two"):
+        analyze_signal([1.0], 100.0)
+    with pytest.raises(SignalProcessingError, match="kind must be"):
+        apply_filter([1.0, 2.0, 3.0], sample_rate_hz=100.0, cutoff_hz=10.0, kind="bandpass")
