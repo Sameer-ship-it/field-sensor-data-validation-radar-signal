@@ -16,6 +16,8 @@ from field_sensor_radar.models import SignalAnalysis
 
 LOGGER = logging.getLogger(__name__)
 
+__all__ = ["save_signal_analysis_figure"]
+
 
 def save_signal_analysis_figure(
     values: np.ndarray | list[float], analysis: SignalAnalysis, output_path: str | Path
